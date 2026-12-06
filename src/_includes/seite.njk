@@ -1,0 +1,137 @@
+{%- set t = texte[lang] -%}
+{%- set seiten = collections["seiten_" + lang] | sortiert -%}
+{%- set andere = "it" if lang == "de" else "de" -%}
+{%- set andereUrl = collections["seiten_" + andere] | uebersetzung(id) -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seitentitel or titel }} | Optik Rubner {{ "Bruneck" if lang == "de" else "Brunico" }}</title>
+{% if beschreibung %}<meta name="description" content="{{ beschreibung }}">{% endif %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url }}">
+{% if andereUrl %}<link rel="alternate" hreflang="{{ andere }}" href="{{ andereUrl }}">{% endif %}
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>:root{--akzent:{{ farbe or "#6FCBF3" }}}</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="logo" href="{{ '/' if lang == 'de' else '/it/' }}"><img src="/assets/img/logo.svg" alt="Optik Rubner" width="278" height="123"></a>
+    <div class="kopf-rechts">
+      <div class="service">
+        <a href="{{ site.telefon | tel }}">T. {{ site.telefon }}</a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <span class="sprachen">
+          <a href="{{ page.url if lang == 'de' else (andereUrl or '/') }}"{% if lang == 'de' %} class="aktiv"{% endif %}>DE</a>
+          <a href="{{ page.url if lang == 'it' else (andereUrl or '/it/') }}"{% if lang == 'it' %} class="aktiv"{% endif %}>IT</a>
+        </span>
+      </div>
+      <button class="menue-knopf" aria-expanded="false" aria-controls="hauptmenue"><span></span><span></span><span></span><b>{{ t.menue }}</b></button>
+      <nav id="hauptmenue" class="menue">
+        {%- for s in seiten %}{% if s.data.im_menue %}
+        <a href="{{ s.url }}"{% if s.url == page.url %} class="aktiv" aria-current="page"{% endif %}>{{ s.data.titel }}</a>
+        {%- endif %}{% endfor %}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+{% if titelbild %}
+  <div class="titelbild" style="background-image:url('{{ titelbild }}')"><span class="titelbild-dreieck"></span></div>
+{% endif %}
+  <div class="brotkrume"><a href="{{ '/' if lang == 'de' else '/it/' }}">Home</a>{% if page.url != "/" and page.url != "/it/" %} / {{ titel }}{% endif %}</div>
+
+{% for a in abschnitte %}
+{%- set bilder = a.bilder or [] -%}
+{% if a.typ == "text" %}
+  <section class="abschnitt text{% if a.zentriert %} zentriert{% endif %}">
+    {{ a.text | inhalt | safe }}
+    {% include "button.njk" %}
+  </section>
+
+{% elif a.typ == "text_bild" %}
+  <section class="abschnitt text-bild{% if a.bild_seite == 'links' %} bild-links{% endif %}">
+    <div class="spalte-text">
+      {{ a.text | inhalt | safe }}
+      {% include "button.njk" %}
+      {% if a.karte %}<p><a class="knopf" href="{{ site.google_maps }}" target="_blank" rel="noopener"><span class="knopf-pfeil"></span>{{ t.route }}</a></p>{% endif %}
+    </div>
+    <div class="spalte-bild">
+      {% if a.video %}{% include "video.njk" %}
+      {% elif bilder.length > 1 %}{% set galerie = bilder %}{% set hoehe = "mittel" %}{% include "galerie.njk" %}
+      {% elif bilder.length == 1 %}
+        {% if a.karte %}<a href="{{ site.google_maps }}" target="_blank" rel="noopener" class="karten-bild">{% endif %}
+        <img src="{{ bilder[0] }}" alt="" loading="lazy" class="einzelbild" data-gross>
+        {% if a.karte %}</a>{% endif %}
+      {% endif %}
+    </div>
+  </section>
+
+{% elif a.typ == "galerie" %}
+  <section class="abschnitt voll">
+    {% if bilder.length == 1 or a.darstellung == "untereinander" %}<div class="untereinander">{% for b in bilder %}<img src="{{ b }}" alt="" loading="lazy" class="einzelbild breit" data-gross>{% endfor %}</div>
+    {% else %}{% set galerie = bilder %}{% set hoehe = "hoch" %}{% include "galerie.njk" %}{% endif %}
+  </section>
+
+{% elif a.typ == "video" %}
+  <section class="abschnitt">{% include "video.njk" %}</section>
+
+{% elif a.typ == "kacheln" %}
+  <section class="abschnitt kacheln">
+    {% for k in a.kacheln %}
+    <a class="kachel" href="{{ k.link or '#' }}" style="background-image:url('{{ k.bild }}')"><span>{{ k.titel }}</span></a>
+    {% endfor %}
+  </section>
+
+{% elif a.typ == "highlight" %}
+  <section class="highlight">
+    <div class="highlight-bild" style="background-image:url('{{ bilder[0] }}')"></div>
+    <div class="highlight-text">{{ a.text | inhalt | safe }}{% include "button.njk" %}</div>
+  </section>
+
+{% elif a.typ == "kontakt_buttons" %}
+  <section class="abschnitt kontakt-knoepfe">
+    <a class="knopf" href="{{ site.telefon | tel }}"><span class="knopf-pfeil"></span>{{ t.anrufen }}: {{ site.telefon }}</a>
+    <a class="knopf" href="mailto:{{ site.email }}"><span class="knopf-pfeil"></span>{{ t.email }}: {{ site.email }}</a>
+    {% if site.whatsapp %}<a class="knopf" href="{{ site.whatsapp | wa }}" target="_blank" rel="noopener"><span class="knopf-pfeil"></span>{{ t.whatsapp }}: {{ site.whatsapp }}</a>{% endif %}
+  </section>
+{% endif %}
+{% endfor %}
+</main>
+
+<footer>
+  <div class="zitat">
+    <p class="zitat-text">{{ site.zitat[lang].text }}</p>
+    {% if site.zitat[lang].autor %}<p class="zitat-autor">- {{ site.zitat[lang].autor }} -</p>{% endif %}
+  </div>
+  <div class="fuss-kontakt">
+    <div class="fuss-bild" style="background-image:url('{{ site.footer_bild }}')"></div>
+    <div class="fuss-text">
+      <p><strong>{{ site.firma[lang] }}</strong><br>{{ site.strasse[lang] }}<br>{{ site.ort[lang] }}<br>
+      T <a href="{{ site.telefon | tel }}">{{ site.telefon }}</a><br>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p>{{ t.oeffnungszeiten }}:<br>{{ site.oeffnungszeiten[lang] | zeilen | safe }}</p>
+    </div>
+  </div>
+  <div class="sozial">
+    {% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4z"/></svg></a>{% endif %}
+    {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>{% endif %}
+  </div>
+  <div class="fuss-links">
+    <span>
+      <a href="{{ '/' if lang == 'de' else '/it/' }}">Home</a> |
+      {% for s in seiten %}{% if s.data.reihenfolge >= 90 %}<a href="{{ s.url }}">{{ s.data.titel }}</a> | {% endif %}{% endfor %}
+      © {{ jahr }} Optik Rubner | {{ t.mwst }} {{ site.mwst }}
+    </span>
+  </div>
+</footer>
+
+<div class="leuchtkasten" hidden><button aria-label="{{ t.schliessen }}">×</button><img alt=""></div>
+<script src="/assets/script.js"></script>
+</body>
+</html>

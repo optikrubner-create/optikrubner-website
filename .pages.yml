@@ -1,0 +1,177 @@
+# Einstellungen für den Editor "Pages CMS" (https://app.pagescms.org)
+# Hier wird festgelegt, welche Felder du beim Bearbeiten siehst.
+
+media:
+  input: src/bilder
+  output: /bilder
+
+# Felder einer Seite (werden unten für Deutsch und Italienisch verwendet)
+x-seite: &seite
+    - name: titel
+      label: Name im Menü
+      type: string
+      required: true
+    - name: seitentitel
+      label: Titel für Google und Browser-Tab
+      type: string
+    - name: beschreibung
+      label: Kurzbeschreibung für Google
+      type: text
+    - name: farbe
+      label: Akzentfarbe der Seite
+      description: "Blau #6FCBF3 · Türkis #52BAAB · Gelb #FFED00 · Pink #EA5097"
+      type: string
+      default: "#6FCBF3"
+    - name: titelbild
+      label: Großes Bild ganz oben (optional)
+      type: image
+    - name: im_menue
+      label: Im Hauptmenü anzeigen
+      type: boolean
+      default: true
+    - name: reihenfolge
+      label: Position im Menü (1 = ganz links)
+      type: number
+    - name: id
+      label: Kennung (verbindet DE- und IT-Seite – nicht ändern)
+      type: string
+    - name: abschnitte
+      label: Abschnitte der Seite (von oben nach unten)
+      type: object
+      list: true
+      fields:
+        - name: typ
+          label: Art des Abschnitts
+          type: select
+          required: true
+          options:
+            values:
+              - { value: text, label: "Text" }
+              - { value: text_bild, label: "Text mit Bild daneben" }
+              - { value: galerie, label: "Bilder (Galerie zum Wischen)" }
+              - { value: kacheln, label: "Kacheln mit Link" }
+              - { value: highlight, label: "Highlight (Bild + schwarzer Textblock)" }
+              - { value: video, label: "Video" }
+              - { value: kontakt_buttons, label: "Knöpfe Anrufen / E-Mail / WhatsApp" }
+        - name: text
+          label: Text
+          type: rich-text
+        - name: bilder
+          label: Bild(er)
+          description: "Ein Bild = fest. Mehrere Bilder = zum Durchwischen."
+          type: image
+          list: true
+        - name: bild_seite
+          label: Bild links oder rechts (bei „Text mit Bild“)
+          type: select
+          options:
+            values: [rechts, links]
+        - name: darstellung
+          label: Darstellung der Bilder (bei „Bilder“)
+          type: select
+          options:
+            values:
+              - { value: band, label: "Nebeneinander zum Wischen" }
+              - { value: untereinander, label: "Untereinander" }
+        - name: button_text
+          label: Knopf – Beschriftung (optional)
+          type: string
+        - name: button_link
+          label: Knopf – Link, z. B. /kontaktlinsen/
+          type: string
+        - name: zentriert
+          label: Text zentriert
+          type: boolean
+        - name: video
+          label: Video (YouTube-Link oder /videos/datei.mp4)
+          type: string
+        - name: video_bild
+          label: Vorschaubild für YouTube-Video
+          type: image
+        - name: karte
+          label: Knopf „Route in Google Maps“ anzeigen
+          type: boolean
+        - name: kacheln
+          label: Kacheln
+          type: object
+          list: true
+          fields:
+            - { name: titel, label: Titel, type: string }
+            - { name: bild, label: Bild, type: image }
+            - { name: link, label: "Link, z. B. /fachberatung/", type: string }
+
+content:
+  - name: seiten_de
+    label: Seiten Deutsch
+    type: collection
+    path: src/de
+    format: yaml-frontmatter
+    view:
+      fields: [titel, reihenfolge]
+      primary: titel
+    fields: *seite
+
+  - name: seiten_it
+    label: Pagine Italiano
+    type: collection
+    path: src/it
+    format: yaml-frontmatter
+    view:
+      fields: [titel, reihenfolge]
+      primary: titel
+    fields: *seite
+
+  - name: einstellungen
+    label: Kontakt, Öffnungszeiten & Fußzeile
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - name: firma
+        label: Firmenname
+        type: object
+        fields:
+          - { name: de, label: Deutsch, type: string }
+          - { name: it, label: Italienisch, type: string }
+      - name: strasse
+        label: Straße
+        type: object
+        fields:
+          - { name: de, label: Deutsch, type: string }
+          - { name: it, label: Italienisch, type: string }
+      - name: ort
+        label: PLZ und Ort
+        type: object
+        fields:
+          - { name: de, label: Deutsch, type: string }
+          - { name: it, label: Italienisch, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: email, label: E-Mail, type: string }
+      - { name: whatsapp, label: "WhatsApp-Nummer (leer = kein WhatsApp-Knopf)", type: string }
+      - { name: mwst, label: MwSt.-Nummer, type: string }
+      - name: oeffnungszeiten
+        label: Öffnungszeiten
+        type: object
+        fields:
+          - { name: de, label: Deutsch, type: text }
+          - { name: it, label: Italienisch, type: text }
+      - name: zitat
+        label: Zitat im farbigen Balken
+        type: object
+        fields:
+          - name: de
+            label: Deutsch
+            type: object
+            fields:
+              - { name: text, label: Zitat, type: text }
+              - { name: autor, label: Autor, type: string }
+          - name: it
+            label: Italienisch
+            type: object
+            fields:
+              - { name: text, label: Zitat, type: text }
+              - { name: autor, label: Autor, type: string }
+      - { name: facebook, label: Facebook-Link, type: string }
+      - { name: instagram, label: Instagram-Link, type: string }
+      - { name: google_maps, label: Google-Maps-Link, type: string }
+      - { name: footer_bild, label: Bild in der Fußzeile, type: image }

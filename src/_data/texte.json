@@ -1,0 +1,14 @@
+{
+  "de": {
+    "kontakt": "Kontakt", "oeffnungszeiten": "Öffnungszeiten", "route": "Route in Google Maps öffnen",
+    "anrufen": "Anrufen", "email": "E-Mail schreiben", "whatsapp": "WhatsApp", "menue": "Menü",
+    "video_hinweis": "Video abspielen (öffnet YouTube)", "zurueck": "Zurück", "weiter": "Weiter",
+    "mwst": "MwSt.-Nr.", "schliessen": "Schließen"
+  },
+  "it": {
+    "kontakt": "Contatto", "oeffnungszeiten": "Orari di apertura", "route": "Apri il percorso in Google Maps",
+    "anrufen": "Chiamare", "email": "Scrivere un'e-mail", "whatsapp": "WhatsApp", "menue": "Menu",
+    "video_hinweis": "Guarda il video (apre YouTube)", "zurueck": "Indietro", "weiter": "Avanti",
+    "mwst": "P.IVA", "schliessen": "Chiudi"
+  }
+}

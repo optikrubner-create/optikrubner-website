@@ -1,0 +1,8 @@
+{%- set yt = a.video | youtubeId -%}
+{% if yt %}
+<a class="video-yt" href="https://www.youtube.com/watch?v={{ yt }}" target="_blank" rel="noopener" {% if a.video_bild %}style="background-image:url('{{ a.video_bild }}')"{% endif %}>
+  <span class="play"></span><span class="video-hinweis">{{ t.video_hinweis }}</span>
+</a>
+{% else %}
+<video class="video" src="{{ a.video }}" autoplay muted loop playsinline preload="metadata"></video>
+{% endif %}

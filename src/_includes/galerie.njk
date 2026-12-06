@@ -1,0 +1,7 @@
+<div class="galerie galerie-{{ hoehe }}">
+  <div class="galerie-band" tabindex="0">
+    {% for b in galerie %}<img src="{{ b }}" alt="" loading="lazy" data-gross>{% endfor %}
+  </div>
+  <button class="galerie-pfeil zurueck" aria-label="{{ t.zurueck }}">‹</button>
+  <button class="galerie-pfeil weiter" aria-label="{{ t.weiter }}">›</button>
+</div>

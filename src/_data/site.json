@@ -1,0 +1,21 @@
+{
+  "firma": { "de": "Optik Rubner GmbH", "it": "Optik Rubner srl" },
+  "strasse": { "de": "Am Gilmplatz 3", "it": "Piazza Glim 3" },
+  "ort": { "de": "I-39031 Bruneck", "it": "I-39031 Brunico" },
+  "telefon": "+39 0474 555146",
+  "email": "info@optikrubner.it",
+  "whatsapp": "",
+  "mwst": "02503200210",
+  "oeffnungszeiten": {
+    "de": "Mo.-Fr.: 9-13 Uhr & 13:30-18:30 Uhr\nSa.: 9-13 Uhr",
+    "it": "lunedì a venerdì: ore 9-13 & 13.30-18.30\nsabato: ore 9-13"
+  },
+  "zitat": {
+    "de": { "text": "Man sieht oft etwas hundert Mal, tausend Mal, ehe man es zum allerersten Mal wirklich sieht.", "autor": "Christian Morgenstern" },
+    "it": { "text": "Spesso si guarda una cosa cento, mille volte prima di vederla davvero.", "autor": "Christian Morgenstern" }
+  },
+  "facebook": "https://www.facebook.com/optik.rubner/",
+  "instagram": "https://www.instagram.com/optik__rubner/",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Optik+Rubner+Gilmplatz+3+Bruneck",
+  "footer_bild": "/bilder/werkstatt.jpg"
+}
