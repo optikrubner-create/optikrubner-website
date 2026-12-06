@@ -49,7 +49,7 @@ li::marker{content:"○  ";font-size:.75em;color:var(--tinte)}
 .text-bild{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;padding-top:20px;padding-bottom:20px}
 .text-bild.bild-links .spalte-bild{order:-1}
 .einzelbild{width:100%;height:auto;object-fit:cover;cursor:zoom-in}
-.untereinander{display:grid;gap:16px}
+.untereinander{display:grid;gap:16px;max-width:1000px;margin:0 auto}
 .einzelbild.breit{max-width:var(--breite);margin:0 auto;padding:0 var(--rand)}
 .karten-bild{position:relative;display:block}
 
@@ -68,7 +68,8 @@ li::marker{content:"○  ";font-size:.75em;color:var(--tinte)}
 .galerie{position:relative}
 .galerie-band{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .galerie-band::-webkit-scrollbar{display:none}
-.galerie-band img{flex:0 0 auto;height:500px;width:auto;max-width:none;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.galerie-band img{flex:0 0 calc((100% - 12px)/4);height:500px;width:auto;max-width:none;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.galerie-mittel .galerie-band img{flex-basis:100%}
 .galerie-mittel .galerie-band img{height:340px}
 .galerie-pfeil{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;background:rgba(255,255,255,.75);font-size:38px;line-height:1;cursor:pointer;color:#333}
 .galerie-pfeil.zurueck{left:0}.galerie-pfeil.weiter{right:0}
@@ -83,11 +84,11 @@ li::marker{content:"○  ";font-size:.75em;color:var(--tinte)}
 
 /* Kacheln */
 .kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;padding-top:40px;padding-bottom:50px}
-.kachel{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#ccc center/cover;color:#fff;font-size:26px;font-weight:600;overflow:hidden}
-.kachel::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);transition:background .3s}
+.kachel{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:#ccc center/cover;color:#fff;font-size:26px;font-weight:600;overflow:hidden}
+.kachel::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.15);transition:background .3s}
 .kachel:hover::before{background:color-mix(in srgb,var(--akzent) 60%,transparent)}
 .kachel:hover{text-decoration:none}
-.kachel span{position:relative;padding:0 16px;text-align:center}
+.kachel span{position:relative;padding:0 16px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 
 /* Highlight (Bild + dunkler Textblock) */
 .highlight{display:grid;grid-template-columns:1fr 1fr;margin:40px 0}
@@ -130,7 +131,7 @@ li::marker{content:"○  ";font-size:.75em;color:var(--tinte)}
   .kopf-innen{padding:12px var(--rand)}
   .text-bild,.highlight,.fuss-kontakt{grid-template-columns:1fr}
   .text-bild.bild-links .spalte-bild{order:0}
-  .galerie-band img{height:300px}
+  .galerie-band img{height:420px;flex-basis:100%}
   .galerie-mittel .galerie-band img{height:260px}
   .highlight-bild,.fuss-bild{min-height:220px}
   .knopf{width:100%}
