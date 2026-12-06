@@ -20,7 +20,7 @@ abschnitte:
     <p>Sie tragen Kontaktlinsen und sind es leid, sich ans Wechseln und Nachkaufen erinnern zu müssen?</p>
     <p>Wir bieten Ihnen einen <strong>speziellen Service</strong>, um Ihnen das Kontaktlinsentragen zu erleichtern:</p>
 - typ: galerie
-  darstellung: untereinander
+  darstellung: folien
   bilder:
   - /bilder/screenshot-2023-12-15-152918-1.jpg
   - /bilder/linsen-kontrolle-3.jpg

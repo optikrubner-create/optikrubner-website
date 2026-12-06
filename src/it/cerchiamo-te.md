@@ -5,6 +5,7 @@ seitentitel: Cerchiamo Te!
 farbe: '#6FCBF3'
 reihenfolge: 4
 im_menue: true
+fussbereich: false
 abschnitte:
 - typ: text
   text: "<p><strong>OTTICO/A (m/f/d) a Brunico (BZ)</strong></p>\n<p>Per rafforzare il team di Optik Rubner.</p>\n<p>Esistono professioni in cui si vende semplicemente un prodotto – e poi ci sono quelle in cui si migliora concretamente la vita delle persone.</p>\n<p>Da Optik Rubner siamo convinti: l’ottica appartiene alla seconda categoria. Per questo cerchiamo un/una ottico/a che arricchisca il nostro team – una persona che desideri crescere sia professionalmente che umanamente e che dia valore a un ambiente di lavoro in cui qualità, formazione continua e rispetto reciproco non siano solo promessi, ma vissuti ogni giorno.</p>\n<p><strong>Chi siamo:</strong></p>\n<p>Optik Rubner è un negozio di ottica con una lunga tradizione a Brunico e rappresenta: tecnologie e strumenti all’avanguardia, massima qualità nella consulenza visiva individuale e completa, soluzioni di occhiali su misura e alla moda, applicazione innovativa di lenti a contatto e soluzioni specialistiche, impegno per la salute,\

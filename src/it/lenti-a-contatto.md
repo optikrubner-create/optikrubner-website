@@ -27,7 +27,7 @@ abschnitte:
     </ul>
     <p>Abbiamo in serbo per voi l’abbonamento giusto anche per lenti speciali, quali lenti a contatto progressive oppure lenti notturne.</p>
 - typ: galerie
-  darstellung: untereinander
+  darstellung: folien
   bilder:
   - /bilder/screenshot-2023-12-15-152918-1.jpg
   - /bilder/linsen-kontrolle-3.jpg

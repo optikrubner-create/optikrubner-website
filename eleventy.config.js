@@ -41,6 +41,14 @@ module.exports = function (eleventyConfig) {
       .join("<br>")
   );
 
+  // Helle Akzentfarbe (z. B. Gelb) braucht dunkle Schrift
+  eleventyConfig.addFilter("hell", (hex) => {
+    const m = String(hex || "").match(/^#?([0-9a-f]{6})$/i);
+    if (!m) return false;
+    const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return 0.299 * r + 0.587 * g + 0.114 * b > 190;
+  });
+
   eleventyConfig.addFilter("tel", (nr) => "tel:" + String(nr || "").replace(/[^+\d]/g, ""));
   eleventyConfig.addFilter("wa", (nr) => "https://wa.me/" + String(nr || "").replace(/\D/g, "").replace(/^00/, ""));
 

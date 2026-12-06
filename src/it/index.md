@@ -43,13 +43,13 @@ abschnitte:
   bild_seite: rechts
 - typ: galerie
   bilder:
+  - /bilder/sashee-schuster-princess-mia-2018-1.jpg
+  - /bilder/bildschirmfoto-2023-12-13-um-15-31-49-kopie.jpg
+  - /bilder/bildschirmfoto-2023-12-13-um-15-57-19.jpg
   - /bilder/bildschirmfoto-2023-12-13-um-15-50-03.jpg
   - /bilder/bildschirmfoto-2023-12-13-um-16-00-31.jpg
   - /bilder/regrjegrjjoeegra.jpg
   - /bilder/lkjhgzigib.jpg
-  - /bilder/sashee-schuster-princess-mia-2018-1.jpg
-  - /bilder/bildschirmfoto-2023-12-13-um-15-31-49-kopie.jpg
-  - /bilder/bildschirmfoto-2023-12-13-um-15-57-19.jpg
 - typ: text
   text: |-
     <p>Venite a provare la nostra <a href="/it/consulente/">ottica a Brunico</a>. Abbiamo <strong>occhio per le cose speciali</strong>!</p>

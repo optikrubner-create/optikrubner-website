@@ -77,13 +77,13 @@ abschnitte:
     karte: false
   - typ: galerie
     bilder:
+      - /bilder/sashee-schuster-princess-mia-2018-1.jpg
+      - /bilder/bildschirmfoto-2023-12-13-um-15-31-49-kopie.jpg
+      - /bilder/bildschirmfoto-2023-12-13-um-15-57-19.jpg
       - /bilder/bildschirmfoto-2023-12-13-um-15-50-03.jpg
       - /bilder/bildschirmfoto-2023-12-13-um-16-00-31.jpg
       - /bilder/regrjegrjjoeegra.jpg
       - /bilder/lkjhgzigib.jpg
-      - /bilder/sashee-schuster-princess-mia-2018-1.jpg
-      - /bilder/bildschirmfoto-2023-12-13-um-15-31-49-kopie.jpg
-      - /bilder/bildschirmfoto-2023-12-13-um-15-57-19.jpg
     zentriert: false
     karte: false
   - typ: text

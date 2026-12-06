@@ -10,6 +10,12 @@
   // Galerien: Pfeile und Tastatur
   for (const g of document.querySelectorAll(".galerie")) {
     const band = g.querySelector(".galerie-band");
+    // Startfolie wie im Original
+    if (band.dataset.start) {
+      const start = () => band.scrollTo({ left: band.clientWidth * +band.dataset.start, behavior: "instant" });
+      start();
+      window.addEventListener("load", start, { once: true });
+    }
     const schritt = (r) => band.scrollBy({ left: r * band.clientWidth * 0.8, behavior: "smooth" });
     g.querySelector(".zurueck").addEventListener("click", () => schritt(-1));
     g.querySelector(".weiter").addEventListener("click", () => schritt(1));

@@ -5,6 +5,7 @@ seitentitel: Wir suchen Dich!
 farbe: '#6FCBF3'
 reihenfolge: 4
 im_menue: true
+fussbereich: false
 abschnitte:
 - typ: text
   text: "<p><strong>AUGENOPTIKER:IN (m/w/d) in Bruneck (BZ)</strong></p>\n<p>Zur Verstärkung des Teams bei Optik Rubner.</p>\n<p>Es gibt Berufe, in denen man einfach ein Produkt verkauft –und dann solche, in denen man das Leben der Menschen spürbar verbessert.</p>\n<p>Bei Optik Rubner sind wir überzeugt: Augenoptik gehört zur zweiten Kategorie. Deshalb suchen wir eine/n Optiker/in, der/die unser Team bereichert – eine Persönlichkeit, die sich fachlich wie menschlich weiterentwickeln möchte und Wert auf ein Arbeitsumfeld legt, in dem Qualität, kontinuierliche Weiterbildung und ein respektvoller Umgang nicht nur versprochen, sondern täglich gelebt werden.</p>\n<p><strong>Wer wir sind:</strong></p>\n<p>Optik Rubner ist ein traditionsreiches Optikfachgeschäft in Bruneck und steht für: modernste Technologien und Geräte, höchste Qualität in der individuellen und ganzheitlichen Sehberatung, maßgeschneiderte und modische Brillenlösungen, innovative Kontaktlinsenversorgung und Speziallösungen Engagement\
