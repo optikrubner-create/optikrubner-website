@@ -20,7 +20,7 @@ h1{font-size:60px;line-height:69px}
 h2{font-size:45px;line-height:48px;font-weight:300}
 h1+h2{margin-top:-30px}
 h3{font-size:30px;line-height:36px}
-p{margin:0 0 35px}
+p{margin:0 0 30px}
 p:last-child,ul:last-child{margin-bottom:0}
 strong{font-weight:700}
 ul{padding-left:25px;margin:0 0 35px}
@@ -30,13 +30,14 @@ li::marker{content:"○  ";font-size:.7em}
 .kopf{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .kopf-innen{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;height:176px;padding:30px 20px 0}
 .logo img{width:274px;height:auto}
-.kopf-rechts{display:flex;flex-direction:column;align-items:flex-end;gap:22px;padding-top:22px}
-.service{display:flex;align-items:center;gap:50px;font-size:21px;line-height:27px}
+.kopf-rechts{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:26px;flex:0 1 913px;min-width:0}
+.service{display:flex;align-items:center;gap:50px;font-size:21px;line-height:32px}
 .service a{color:var(--tinte)}
 .sprachen{display:flex;gap:18px;font-size:14px;margin-left:10px}
 .sprachen a{color:#555}
 .sprachen a.aktiv{font-weight:700;color:#000}
-.menue{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 28px;font-size:21px;line-height:35px}
+.menue{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:4px 28px;font-size:21px;line-height:32px}
+.menue a{text-align:right;min-height:80px;display:flex;align-items:center;justify-content:flex-end}
 .menue a{color:var(--tinte)}
 .menue a.aktiv{color:var(--grau);font-weight:600}
 .menue a:hover{text-decoration:none;color:var(--grau)}
@@ -50,6 +51,10 @@ li::marker{content:"○  ";font-size:.7em}
 /* Inhalt */
 .brotkrume{padding:60px var(--rand) 30px;font-size:15px;line-height:20px;text-transform:uppercase;color:var(--grau)}
 .brotkrume.leer{padding:0;height:110px}
+.ohne-titelbild .brotkrume:not(.leer){padding:80px var(--rand) 30px}
+.seite-jobs .brotkrume:not(.leer){padding-bottom:90px}
+.knopf-zeile{margin-top:60px}
+.seite-jobs main p{line-height:28px}
 .abschnitt{padding:0 var(--rand);margin-bottom:var(--abstand)}
 .abschnitt.voll{padding:0}
 .zentriert{text-align:center}
@@ -60,7 +65,7 @@ li::marker{content:"○  ";font-size:.7em}
 .einzelbild{width:100%;height:auto;cursor:zoom-in}
 .untereinander{display:grid;gap:16px;padding:0 var(--rand)}
 
-.knopf{display:inline-flex;align-items:center;gap:20px;min-height:58px;padding:0 24px 0 0;background:var(--akzent);color:var(--auf-akzent);font-weight:700;width:min(100%,480px)}
+.knopf{display:flex;align-items:center;gap:20px;min-height:58px;padding:0 24px 0 0;background:var(--akzent);color:var(--auf-akzent);font-weight:700;width:100%;min-height:59px}
 .knopf:hover{text-decoration:none;filter:brightness(.95)}
 .knopf-pfeil{position:relative;align-self:stretch;width:58px;background:rgba(0,0,0,.12)}
 .knopf-pfeil::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid currentColor;border-radius:50%}
@@ -72,7 +77,14 @@ li::marker{content:"○  ";font-size:.7em}
 .galerie-band{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .galerie-band::-webkit-scrollbar{display:none}
 .galerie-band img{flex:0 0 calc((100% - 12px)/4);height:500px;width:auto;max-width:none;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
-.galerie-mittel .galerie-band img{flex-basis:100%;height:240px;object-fit:contain;background:#fff}
+.galerie-mittel .galerie-band img{flex-basis:100%;height:300px;object-fit:contain;background:#fff}
+.text-bild:has(.galerie-mittel){margin-bottom:0}
+.text-bild:has(.galerie-mittel) + .abschnitt:not(:has(.galerie-mittel)){margin-top:60px}
+.abschnitt.text + .text-bild:has(.galerie-mittel){margin-bottom:60px}
+.text-bild:has(.galerie-mittel) .spalte-text{padding-top:61px}
+.abschnitt:has(+ .video-abschnitt){margin-bottom:0}
+.abschnitt:has(+ .video-abschnitt) img{aspect-ratio:1225/764;object-fit:cover;width:100%;height:auto}
+.video-abschnitt{padding:0 16px}
 .galerie-pfeil{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:60px;border:0;background:none;font-size:44px;line-height:1;cursor:pointer;color:#333}
 .galerie-pfeil.zurueck{left:0}.galerie-pfeil.weiter{right:0}
 .galerie:not(.galerie-mittel):not(.folien) .galerie-pfeil{color:#fff;text-shadow:0 0 6px rgba(0,0,0,.5)}
@@ -107,16 +119,17 @@ li::marker{content:"○  ";font-size:.7em}
 .highlight-text h2{font-size:30px;line-height:36px;font-weight:400}
 
 /* Fußbereich */
-.zitat{background:var(--akzent);color:var(--auf-akzent);text-align:center;padding:40px var(--rand) 30px}
+.zitat{background:var(--akzent);color:var(--auf-akzent);text-align:center;padding:40px var(--rand)}
 .zitat-text{font-size:36px;line-height:44px;font-weight:300;margin:0 0 30px}
-.zitat-autor{margin:0;font-size:18px}
-.fuss-kontakt{display:grid;grid-template-columns:1fr 1fr}
-.fuss-bild{background:#6b6162 center 62%/cover;min-height:432px}
-.fuss-text{padding:40px}
-.fuss-text p{margin:0 0 35px}
-.sozial{background:#000;display:flex;justify-content:center;gap:28px;padding:22px}
-.sozial svg{width:28px;height:28px;fill:#fff}
-.fuss-links{padding:22px 20px;font-size:14px;line-height:20px;text-transform:uppercase}
+.zitat-autor{margin:0;font-size:18px;line-height:44px}
+.fuss-kontakt{display:grid;grid-template-columns:1fr 1fr;min-height:393px}
+.fuss-bild{background:#6b6162 center 62%/cover}
+.fuss-text{padding:60px 40px}
+.fuss-text p{margin:0 0 28px;line-height:28px}
+.fuss-text strong,.seite-jobs main strong{line-height:35px}
+.sozial{background:#000;display:flex;justify-content:center;gap:30px;padding:20px 20px 25px}
+.sozial svg{width:30px;height:30px;fill:#fff}
+.fuss-links{padding:30px 25px 32px;font-size:14px;line-height:22px;text-transform:uppercase}
 .fuss-links a{color:var(--tinte)}
 
 /* Bildvergrößerung */
@@ -147,9 +160,10 @@ li::marker{content:"○  ";font-size:.7em}
   .menue-knopf span{display:block;width:22px;height:2px;background:#000;box-shadow:0 7px 0 #000,0 -7px 0 #000}
   .menue-knopf span+span{display:none}
   .menue{display:none;flex-direction:column;align-items:flex-end;font-size:20px;gap:8px;padding-bottom:10px}
+  .menue a{min-height:44px}
   .kopf.offen .menue{display:flex}
   .titelbild{height:46vw;padding:8px}
-  .brotkrume{padding:30px var(--rand) 16px}
+  .brotkrume,.ohne-titelbild .brotkrume:not(.leer){padding:30px var(--rand) 16px}
   .brotkrume.leer{height:40px}
   .text-bild,.highlight,.fuss-kontakt,.kacheln{grid-template-columns:1fr}
   .text-bild{gap:20px}

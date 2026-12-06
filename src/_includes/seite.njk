@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/style.css">
 <style>:root{--akzent:{{ farbe or "#6FCBF3" }}}</style>
 </head>
-<body class="{{ 'akzent-hell' if (farbe | hell) }}">
+<body class="seite-{{ id }}{{ ' akzent-hell' if (farbe | hell) }}{{ ' ohne-titelbild' if not titelbild }}">
 <header class="kopf">
   <div class="kopf-innen">
     <a class="logo" href="{{ '/' if lang == 'de' else '/it/' }}"><img src="/assets/img/logo.svg" alt="Optik Rubner" width="278" height="123"></a>
@@ -77,7 +77,7 @@
   <section class="abschnitt voll">
     {% if a.darstellung == "folien" %}
     <div class="galerie folien">
-      <div class="galerie-band" tabindex="0" data-start="1">
+      <div class="galerie-band" tabindex="0">
         {% for paar in bilder | batch(2) %}<div class="folie">{% for b in paar %}<img src="{{ b }}" alt="" loading="lazy" data-gross>{% endfor %}</div>{% endfor %}
       </div>
       <button class="galerie-pfeil zurueck" aria-label="{{ t.zurueck }}">‹</button>
@@ -88,7 +88,7 @@
   </section>
 
 {% elif a.typ == "video" %}
-  <section class="abschnitt">{% include "video.njk" %}</section>
+  <section class="abschnitt video-abschnitt">{% include "video.njk" %}</section>
 
 {% elif a.typ == "kacheln" %}
   <section class="abschnitt kacheln">

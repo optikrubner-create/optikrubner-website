@@ -29,12 +29,12 @@ abschnitte:
 - typ: galerie
   darstellung: folien
   bilder:
-  - /bilder/screenshot-2023-12-15-152918-1.jpg
-  - /bilder/linsen-kontrolle-3.jpg
   - /bilder/screenshot-2023-12-15-153336.jpg
   - /bilder/imageedit-12-6805504750.jpg
   - /bilder/screenshot-2023-12-15-154101.jpg
   - /bilder/imageedit-7-6894035097.jpg
+  - /bilder/screenshot-2023-12-15-152918-1.jpg
+  - /bilder/linsen-kontrolle-3.jpg
 - typ: text
   text: |-
     <p>Pagherai un <strong>prezzo dell'abbonamento</strong>, che include i seguenti servizi:<br></p>

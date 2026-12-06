@@ -57,6 +57,7 @@ abschnitte:
     karte: false
   - typ: text_bild
     text: >-
+      <h2>&nbsp;</h2>
       <h2>Machen Sie es sich Simply!</h2>
 
       <p>Durch unser <strong>Abo</strong> haben sie den perfekten
